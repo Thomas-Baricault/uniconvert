@@ -2,12 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Header Only](https://img.shields.io/badge/C%2B%2B-Header--Only-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![CMake](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=for-the-badge&logo=cmake&logoColor=white)
 
 ## Description
 
-This is a lightweight header-only C++23 library that provides a single generic conversion API for converting values between different types. The conversion system can be extended by specializing the `Converter` template for user-defined types.
+This is a lightweight C++23 library that provides a single generic conversion API for converting values between different types. The conversion system can be extended by specializing the `Converter` template for user-defined types.
 
 ## Table of Contents
 
@@ -75,9 +74,15 @@ target_link_libraries(
 
 ### Environment
 
-If you have a custom C++ installation, you can edit the `ENV` variable in the `Makefile` to specify your environment path.
+If you have a custom C++ installation, you can either specify the `ENV` variable when running the `make` command, or modify it within the `Makefile`.
 
 Example on Windows with MSYS2/MinGW64:
+
+```bash
+make install ENV=C:/msys64/mingw64
+```
+
+or
 
 ```makefile
 ENV = C:/msys64/mingw64
