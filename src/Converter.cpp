@@ -6,6 +6,7 @@
 
 
 #include <limits>
+#include <stdexcept>
 
 #include "uniconvert/Converter.hpp"
 
@@ -32,73 +33,121 @@ namespace tbaricault::uniconvert
     int Converter<std::string, int>::operator()(const std::string& value, int base) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        int result = std::stoi(value, &length, base);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            int result = std::stoi(value, &length, base);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     long Converter<std::string, long>::operator()(const std::string& value, int base) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        long result = std::stol(value, &length, base);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            long result = std::stol(value, &length, base);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     long long Converter<std::string, long long>::operator()(const std::string& value, int base) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        long long result = std::stoll(value, &length, base);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            long long result = std::stoll(value, &length, base);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     unsigned long Converter<std::string, unsigned long>::operator()(const std::string& value, int base) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        unsigned long result = std::stoul(value, &length, base);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            unsigned long result = std::stoul(value, &length, base);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     unsigned long long Converter<std::string, unsigned long long>::operator()(const std::string& value, int base) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        unsigned long long result = std::stoull(value, &length, base);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            unsigned long long result = std::stoull(value, &length, base);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     float Converter<std::string, float>::operator()(const std::string& value) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        float result = std::stof(value, &length);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            float result = std::stof(value, &length);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     double Converter<std::string, double>::operator()(const std::string& value) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        double result = std::stod(value, &length);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            double result = std::stod(value, &length);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     long double Converter<std::string, long double>::operator()(const std::string& value) const
     {
         std::size_t length = std::numeric_limits<std::size_t>::max();
-        long double result = std::stold(value, &length);
-        if (length != value.length())
-            throw std::invalid_argument("convertion failed");
-        return result;
+        try
+        {
+            long double result = std::stold(value, &length);
+            if (length == value.length())
+                return result;
+        }
+        catch(const std::out_of_range&)
+        {
+        }
+        throw std::invalid_argument("convertion failed");
     }
 
     std::string Converter<bool, std::string>::operator()(bool value) const
