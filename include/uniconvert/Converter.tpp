@@ -22,7 +22,7 @@ namespace tbaricault::uniconvert
         if constexpr (std::is_same_v<T, U>)
             return value;
         if constexpr (std::is_constructible_v<U, T>)
-            return U{value};
+            return U(value);
         if constexpr (requires { static_cast<U>(value); })
             return static_cast<U>(value);
         if constexpr (requires { reinterpret_cast<U>(value); })
