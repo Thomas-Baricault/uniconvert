@@ -4,7 +4,7 @@ set(VERSION "1.0.0")
 set(PACKAGES
 )
 
-set(TARGETS
+set(DEPENDENCIES
 )
 
 set(SRC
